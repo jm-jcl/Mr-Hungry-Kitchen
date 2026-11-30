@@ -1,3 +1,5 @@
+const dns = require('dns');
+dns.setDefaultResultOrder('ipv4first');
 const express = require('express');
 const cors = require('cors');
 const bcrypt = require('bcryptjs');
@@ -177,8 +179,9 @@ const dbConfig = {
   host: process.env.DB_HOST || '9tgnje.h.filess.io',
   port: Number(process.env.DB_PORT) || 3305,
   user: process.env.DB_USER || 'mr_hungry_db_capturedus',
-  password: process.env.DB_PASSWORD || '6dcf3c0dced4f45ee398385ec7c102e3f6f27e35',
-  database: process.env.DB_NAME || 'mr_hungry_db_capturedus'
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'mr_hungry_db_capturedus',
+  family: 4
 };
 const db = mysql.createConnection(dbConfig);
 const loyaltyPool = mysql.createPool({ ...dbConfig, connectionLimit: 4 });
