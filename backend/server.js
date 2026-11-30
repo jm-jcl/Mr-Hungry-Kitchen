@@ -174,10 +174,11 @@ async function createXenditInvoice(orderCode, amount, items, requestOrigin) {
 
 // Database Connection
 const dbConfig = {
-  host: 'localhost',
-  user: 'root',
-  password: '', // Adjust if your MySQL root account has a password
-  database: 'mr_hungry_db'
+  host: process.env.DB_HOST || '9tgnje.h.filess.io',
+  port: Number(process.env.DB_PORT) || 3305,
+  user: process.env.DB_USER || 'mr_hungry_db_capturedus',
+  password: process.env.DB_PASSWORD || '6dcf3c0dced4f45ee398385ec7c102e3f6f27e35',
+  database: process.env.DB_NAME || 'mr_hungry_db_capturedus'
 };
 const db = mysql.createConnection(dbConfig);
 const loyaltyPool = mysql.createPool({ ...dbConfig, connectionLimit: 4 });
